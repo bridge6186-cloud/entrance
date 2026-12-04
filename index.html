@@ -1,472 +1,680 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>학부모 학교 방문 절차 안내</title>
+    <title>학부모 학교 방문 안내 포털 · 안전한 배움터를 위한 약속</title>
     <!-- Tailwind CSS 로드 -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Sans KR 및 Inter 로드 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Pretendard 웹폰트 로드 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
                     },
                     colors: {
-                        primary: {
-                            50: '#f0f7ff',
-                            100: '#e0effe',
-                            600: '#1e40af',
-                            700: '#1e3a8a',
-                            800: '#172554',
-                        },
-                        teal: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            600: '#0d9488',
-                            700: '#0f766e',
+                        navy: {
+                            50: '#f2f6fb',
+                            100: '#e1ebf6',
+                            200: '#c3d7ed',
+                            600: '#1f497d',
+                            700: '#16365e',
+                            800: '#0f2542',
+                            900: '#09182c',
                         }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(15, 37, 66, 0.08)',
+                        'sheet': '0 -12px 40px -8px rgba(15, 37, 66, 0.18)',
                     }
                 }
             }
         }
     </script>
-</head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-primary-100 selection:text-primary-800">
+    <style>
+        /* 바텀 시트 및 탭 전환 부드러운 애니메이션 */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .tab-panel-animate {
+            animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        /* 스크롤바 숨김 유틸리티 (모바일 가로 탭용) */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
 
-    <!-- 상단 내비게이션 바 -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        /* 인쇄 시 불필요한 고정 바 및 모달 숨김 */
+        @media print {
+            header, #mobile-quick-bar, #checklist-modal {
+                display: none !important;
+            }
+            body {
+                padding-bottom: 0 !important;
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50/80 text-slate-800 font-sans antialiased selection:bg-navy-100 selection:text-navy-900 pb-28 sm:pb-24">
+
+    <!-- 1. 상단 고정 미니멀 헤더 -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-lg border-b border-slate-200/80">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-2.5">
-                <!-- 학교 아이콘 SVG -->
-                <div class="w-9 h-9 rounded-xl bg-primary-700 text-white flex items-center justify-center shadow-sm">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-navy-800 to-navy-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
                     </svg>
                 </div>
                 <div>
-                    <span class="text-xs font-semibold text-teal-700 block leading-none">안전한 배움터 만들기</span>
-                    <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">학교 방문 안내 포털</h1>
+                    <span class="text-[11px] font-bold text-navy-600 block leading-none tracking-tight">우리 아이들의 안전한 배움터</span>
+                    <span class="text-base sm:text-lg font-extrabold text-navy-900 tracking-tight mt-0.5 block">학부모 학교 방문 안내</span>
                 </div>
-            </div>
+            </a>
 
-            <!-- 빠른 이동 메뉴 (데스크톱) & 인쇄 버튼 -->
-            <div class="flex items-center space-x-2 sm:space-x-4">
-                <nav class="hidden md:flex space-x-5 text-sm font-medium text-slate-600">
-                    <a href="#steps" class="hover:text-primary-700 transition">방문 절차</a>
-                    <a href="#guidelines" class="hover:text-primary-700 transition">유의사항</a>
-                    <a href="#checklist" class="hover:text-primary-700 transition">방문 전 점검</a>
-                    <a href="#faq" class="hover:text-primary-700 transition">자주 묻는 질문</a>
+            <div class="flex items-center space-x-2 sm:space-x-5">
+                <nav class="hidden md:flex space-x-5 text-sm font-semibold text-slate-600">
+                    <a href="#intent-section" class="hover:text-navy-800 transition">방문 목적별 안내</a>
+                    <a href="#wayfinding-section" class="hover:text-navy-800 transition">출입 동선도</a>
+                    <a href="#hours-contact-section" class="hover:text-navy-800 transition">시간표·연락처</a>
+                    <a href="#faq-section" class="hover:text-navy-800 transition">자주 묻는 질문</a>
                 </nav>
-                <button onclick="window.print()" class="inline-flex items-center px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition active:scale-95" title="안내문 인쇄하기">
-                    <svg class="w-4 h-4 mr-1.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <button type="button" onclick="openChecklistModal()" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-50 hover:bg-navy-100 text-navy-800 border border-navy-200/70 transition">
+                    <span>준비물 점검</span>
+                    <span id="header-progress-badge" class="ml-1.5 px-1.5 py-0.5 rounded-md bg-navy-800 text-white text-[10px]">0/4</span>
+                </button>
+                <button type="button" onclick="window.print()" class="inline-flex items-center p-2 sm:px-3 sm:py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 transition" title="안내문 인쇄">
+                    <svg class="w-4 h-4 sm:mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                     </svg>
-                    <span>인쇄</span>
+                    <span class="hidden sm:inline">인쇄</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- 히어로 섹션 -->
-    <section class="bg-gradient-to-br from-primary-800 via-primary-700 to-teal-700 text-white py-10 sm:py-14 px-4 sm:px-6">
-        <div class="max-w-4xl mx-auto">
-            <div class="inline-flex items-center px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-medium text-teal-100 mb-4">
-                <span class="w-2 h-2 rounded-full bg-teal-300 mr-2 animate-pulse"></span>
-                교내 외부인 출입 관리 가이드라인 준수
-            </div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug mb-3">
-                학부모 학교 방문 절차 안내
-            </h2>
-            <p class="text-primary-100 text-sm sm:text-lg max-w-2xl leading-relaxed mb-7">
-                학생의 안전과 학습권 보호를 위해 교내 외부인 출입 관리 및 <strong class="text-white underline decoration-teal-300 underline-offset-4">방문 사전예약제</strong>를 운영하고 있습니다. 원활한 상담과 안전한 학교 환경을 위해 방문 절차를 꼭 지켜주세요.
-            </p>
+    <!-- 2. 감성적 히어로 배너 & 실시간 출입 상태 판별 뱃지 -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white pt-8 pb-14 sm:pt-12 sm:pb-16 px-4 sm:px-6">
+        <!-- 은은한 배경 장식 원형 -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-400/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
 
-            <!-- 핵심 필수 안내 배너 -->
-            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div class="flex items-start space-x-3.5">
-                    <div class="p-2.5 rounded-xl bg-amber-400/20 text-amber-300 shrink-0 mt-0.5 sm:mt-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="font-bold text-white text-sm sm:text-base">방문 전 필수 확인: 사전 예약 승인 & 신분증 지참</p>
-                        <p class="text-xs sm:text-sm text-primary-100 mt-0.5">사전 예약 없이 불시 방문하거나 신분증을 지참하지 않은 경우 교내 출입이 제한됩니다.</p>
-                    </div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <!-- 실시간 출입 상태 동적 뱃지 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div id="live-status-badge" class="inline-flex items-center px-3.5 py-2 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                    <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 mr-2.5 animate-pulse shrink-0"></span>
+                    <span id="live-status-text">현재 출입 운영 상태를 확인하고 있습니다...</span>
                 </div>
-                <a href="#checklist" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-white text-primary-800 hover:bg-primary-50 font-bold text-sm shadow-sm transition shrink-0">
-                    방문 전 자가점검 &rarr;
-                </a>
+                <span id="live-clock-text" class="text-xs text-blue-200/80 font-medium px-1"></span>
             </div>
+
+            <!-- 공감형 카피라이팅 -->
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug mb-3">
+                우리 아이들의 안전한 배움터를 위한<br class="sm:hidden"> 따뜻한 약속
+            </h1>
+            <p class="text-blue-100/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+                학생들이 안심하고 수업에 집중할 수 있도록 <strong>방문 사전예약제</strong>를 운영하고 있습니다.<br class="hidden sm:inline">
+                방문하시는 목적을 선택하시면 꼭 필요한 절차만 빠르게 안내해 드립니다.
+            </p>
         </div>
     </section>
 
-    <!-- 메인 콘텐츠 컨테이너 -->
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+    <!-- 메인 콘텐츠 래퍼 -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 -mt-8 relative z-20 space-y-12 sm:space-y-16">
 
-        <!-- 1. 5단계 방문 절차 섹션 -->
-        <section id="steps" class="scroll-mt-20">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Step-by-Step Guide</span>
-                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">단계별 학교 방문 표준 절차</h3>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-500">예약 신청부터 귀가까지 5단계 절차를 따릅니다.</p>
+        <!-- 3. 방문 목적별 빠른 길찾기 탭 (Intent-based Tabs) -->
+        <section id="intent-section" class="scroll-mt-20">
+            <!-- 3개 목적 선택 탭 버튼 -->
+            <div class="bg-white p-2 rounded-3xl shadow-soft border border-slate-200/80 grid grid-cols-3 gap-1.5 sm:gap-2" role="tablist" aria-label="방문 목적 선택">
+                <button type="button" role="tab" aria-selected="true" id="tab-btn-general" onclick="switchIntentTab('general')"
+                    class="intent-tab-btn flex flex-col sm:flex-row items-center justify-center py-3 px-2 sm:px-4 rounded-2xl text-xs sm:text-sm font-extrabold transition-all bg-navy-800 text-white shadow-sm">
+                    <span class="text-base sm:text-lg sm:mr-2 mb-1 sm:mb-0">🤝</span>
+                    <span class="text-center leading-tight">일반 상담·민원</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" id="tab-btn-urgent" onclick="switchIntentTab('urgent')"
+                    class="intent-tab-btn flex flex-col sm:flex-row items-center justify-center py-3 px-2 sm:px-4 rounded-2xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                    <span class="text-base sm:text-lg sm:mr-2 mb-1 sm:mb-0">🏥</span>
+                    <span class="text-center leading-tight">긴급 조퇴·동행</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" id="tab-btn-delivery" onclick="switchIntentTab('delivery')"
+                    class="intent-tab-btn flex flex-col sm:flex-row items-center justify-center py-3 px-2 sm:px-4 rounded-2xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+                    <span class="text-base sm:text-lg sm:mr-2 mb-1 sm:mb-0">🎒</span>
+                    <span class="text-center leading-tight">준비물·물품전달</span>
+                </button>
             </div>
 
-            <!-- 단계별 카드 타임라인 -->
-            <div class="space-y-4">
-                <!-- STEP 1 -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:border-primary-300 transition relative overflow-hidden">
-                    <div class="flex flex-col sm:flex-row sm:items-start gap-4">
-                        <div class="flex items-center justify-between sm:justify-start">
-                            <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary-700 text-white font-extrabold text-lg shadow-sm shrink-0">
-                                01
-                            </span>
-                            <span class="sm:hidden inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                                방문 전 필수 · 미예약 출입 제한
-                            </span>
+            <!-- 탭 1: 일반 상담·민원 방문 (표준 5단계 + 유의사항) -->
+            <div id="tab-panel-general" role="tabpanel" class="intent-tab-panel tab-panel-animate mt-5 space-y-5">
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-soft">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-100">
+                        <div>
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-navy-50 text-navy-700 text-xs font-bold mb-1.5">표준 방문 절차</span>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">담임·교과 상담 및 행정 민원 방문 (5단계)</h2>
                         </div>
-                        <div class="flex-1">
-                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                                <h4 class="text-lg font-bold text-slate-900">방문 사전 예약 신청</h4>
-                                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                                    방문 전 필수 — 미예약 시 출입 제한
-                                </span>
-                            </div>
-                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                                학교 방문 전 전화, 학교 홈페이지(방문예약 게시판), 또는 지정 예약 채널(학교종이·하이클래스 등 학교별 안내 시스템)을 통해 <strong>방문 일시, 방문 목적, 면담 대상자</strong>를 미리 신청합니다.
-                            </p>
-                            <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs sm:text-sm text-slate-700 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-primary-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                                <span>담당 교원 또는 행정실의 <strong>예약 승인(확정 안내)</strong>을 받은 후에만 방문이 가능합니다.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- STEP 2 -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:border-primary-300 transition">
-                    <div class="flex flex-col sm:flex-row sm:items-start gap-4">
-                        <div class="flex items-center justify-between sm:justify-start">
-                            <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary-700 text-white font-extrabold text-lg shadow-sm shrink-0">
-                                02
-                            </span>
-                            <span class="sm:hidden inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                                신분증 지참 필수
-                            </span>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                                <h4 class="text-lg font-bold text-slate-900">지정 출입구 도착 및 신원 확인</h4>
-                                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                                    신분증 지참 필수
-                                </span>
-                            </div>
-                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                                교육활동 시간(수업 중)에는 보안을 위해 모든 교문과 건물 출입문이 폐쇄되므로, 학교가 안내한 <strong>주 출입구(지킴이실·안내실)</strong>로만 출입합니다.
-                            </p>
-                            <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs sm:text-sm text-slate-700 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-primary-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
-                                </svg>
-                                <span>방문 대장(출입기록부)에 성명·연락처·방문 목적을 기재하고 <strong>신분증</strong>을 제시하여 예약 내역을 확인받습니다.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- STEP 3 -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:border-primary-300 transition">
-                    <div class="flex flex-col sm:flex-row sm:items-start gap-4">
-                        <div class="flex items-center justify-between sm:justify-start">
-                            <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-teal-600 text-white font-extrabold text-lg shadow-sm shrink-0">
-                                03
-                            </span>
-                            <span class="sm:hidden inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">
-                                상시 패용 의무
-                            </span>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                                <h4 class="text-lg font-bold text-slate-900">일일 방문증 발급 및 패용</h4>
-                                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">
-                                    교내 체류 중 상시 패용
-                                </span>
-                            </div>
-                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                                신원 확인이 완료되면 신분증을 보관(또는 대조)한 뒤 <strong>일일 방문증(출입증)</strong>을 발급받습니다. 교내에 머무는 동안에는 외부에서 쉽게 식별할 수 있도록 <strong>방문증을 반드시 목에 걸어 패용</strong>해야 합니다.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- STEP 4 -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:border-primary-300 transition">
-                    <div class="flex flex-col sm:flex-row sm:items-start gap-4">
-                        <div class="flex items-center justify-between sm:justify-start">
-                            <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-teal-600 text-white font-extrabold text-lg shadow-sm shrink-0">
-                                04
-                            </span>
-                            <span class="sm:hidden inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                                교실 무단 출입 금지
-                            </span>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                                <h4 class="text-lg font-bold text-slate-900">지정 장소 이동 및 용무 진행</h4>
-                                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                                    교실 무단 출입 금지
-                                </span>
-                            </div>
-                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                                배움터지킴이나 담당 교직원의 안내에 따라 <strong>사전 협의된 지정 장소(상담실, 민원실, 회의실 등)</strong>로만 이동합니다. 학생의 학습권 보호와 안전을 위해 수업 중인 교실이나 복도 등 허가되지 않은 구역의 임의 이동은 엄격히 제한됩니다.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- STEP 5 -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:border-primary-300 transition">
-                    <div class="flex flex-col sm:flex-row sm:items-start gap-4">
-                        <div class="flex items-center justify-between sm:justify-start">
-                            <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-slate-700 text-white font-extrabold text-lg shadow-sm shrink-0">
-                                05
-                            </span>
-                        </div>
-                        <div class="flex-1">
-                            <h4 class="text-lg font-bold text-slate-900 mb-1.5">방문증 반납 및 퇴교</h4>
-                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                                상담이나 용무를 마친 후에는 다른 구역에 머무르지 않고 즉시 처음 출입했던 안내실(지킴이실)로 복귀합니다. <strong>방문증을 반납</strong>하고 퇴교 시간을 기록한 뒤, 보관했던 신분증을 돌려받고 귀가합니다.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. 핵심 유의사항 및 예외 규정 섹션 -->
-        <section id="guidelines" class="scroll-mt-20">
-            <div class="mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Important Rules & Exceptions</span>
-                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">핵심 유의사항 및 예외 안내</h3>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-                <!-- 경고 카드 1: 사전 예약 없는 불시 방문 제한 -->
-                <div class="bg-rose-50/70 rounded-2xl border border-rose-200 p-5 sm:p-6">
-                    <div class="flex items-center space-x-2.5 mb-3">
-                        <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
-                            </svg>
-                        </div>
-                        <h4 class="font-bold text-rose-950 text-base sm:text-lg">사전 예약 없는 방문 및 교실 출입 제한</h4>
-                    </div>
-                    <p class="text-sm text-rose-900/90 leading-relaxed">
-                        사전 예약 승인 없이 불시에 학교를 방문하거나, 안내실을 거치지 않고 자녀의 교실로 직접 찾아가는 행위는 출입이 거부됩니다. 급한 전달 사항이 있을 경우에도 반드시 행정실 또는 지킴이실을 통해 전달해 주세요.
-                    </p>
-                </div>
-
-                <!-- 경고 카드 2: 출입 거부 및 퇴거 기준 -->
-                <div class="bg-amber-50/70 rounded-2xl border border-amber-200 p-5 sm:p-6">
-                    <div class="flex items-center space-x-2.5 mb-3">
-                        <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                            </svg>
-                        </div>
-                        <h4 class="font-bold text-amber-950 text-base sm:text-lg">출입 거부 및 즉시 퇴거 조치 기준</h4>
-                    </div>
-                    <ul class="text-sm text-amber-900/90 space-y-1.5 list-disc list-inside leading-relaxed">
-                        <li>신분증 제시 및 출입 대장 작성을 거부하는 경우</li>
-                        <li>방문 목적을 밝히지 않거나 예약 내용과 다른 경우</li>
-                        <li>폭언·욕설·협박·음주 등 교육활동을 방해하거나 교직원·학생의 안전을 위협하는 경우</li>
-                    </ul>
-                </div>
-
-                <!-- 안내 카드 3: 예약 면제 예외 사항 (전체 너비) -->
-                <div class="md:col-span-2 bg-teal-50/70 rounded-2xl border border-teal-200 p-5 sm:p-6">
-                    <div class="flex items-center space-x-2.5 mb-3">
-                        <div class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </div>
-                        <h4 class="font-bold text-teal-950 text-base sm:text-lg">사전 예약이 면제되는 예외 사항</h4>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-teal-900/90">
-                        <div class="bg-white/80 rounded-xl p-3.5 border border-teal-100">
-                            <strong class="block text-teal-950 mb-1">① 학교 공식 주관 행사 참석</strong>
-                            학부모 총회, 학부모 공개수업, 입학식·졸업식, 학교설명회 등 학교가 공식 안내한 행사에 참석하는 경우(단, 안내된 지정 구역만 출입 가능)
-                        </div>
-                        <div class="bg-white/80 rounded-xl p-3.5 border border-teal-100">
-                            <strong class="block text-teal-950 mb-1">② 긴급 및 재난·응급 상황</strong>
-                            응급환자 이송 및 조퇴 인계, 화재·지진 등 재난 대피, 경찰·소방 등 공무 수행을 위한 긴급 출입이 필요한 경우
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 학교별 운영 차이 안내 문구 -->
-            <div class="mt-4 p-4 rounded-2xl bg-slate-100 border border-slate-200 flex items-start space-x-3 text-xs sm:text-sm text-slate-600">
-                <svg class="w-5 h-5 text-slate-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <p>
-                    <strong>안내 말씀:</strong> 교육부의 외부인 출입 관리 강화 방침에 따라 출입 통제가 엄격히 운영되고 있습니다. 학교별 여건과 세부 운영 방식(전용 예약 앱 종류, 출입 보안 검색 절차, 배움터지킴이실 위치 등)에 따라 일부 절차가 다를 수 있으므로 방문 전 해당 학교 홈페이지 공지사항을 함께 확인해 주시기 바랍니다.
-                </p>
-            </div>
-        </section>
-
-        <!-- 3. 방문 전 학부모 자가점검 체크리스트 -->
-        <section id="checklist" class="scroll-mt-20">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-primary-600">Pre-Visit Self Check</span>
-                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">방문 전 학부모 자가점검 체크리스트</h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">집을 나서기 전 아래 4가지 항목을 직접 터치하여 점검해 보세요.</p>
-                    </div>
-                    <div class="flex items-center space-x-3 self-start sm:self-center">
-                        <span id="checklist-progress-text" class="text-sm font-bold text-primary-700 bg-primary-50 px-3 py-1.5 rounded-xl border border-primary-100">
-                            0 / 4 완료
-                        </span>
-                        <button type="button" onclick="resetChecklist()" class="text-xs text-slate-400 hover:text-slate-600 underline px-2 py-1">
-                            초기화
+                        <button type="button" onclick="openChecklistModal()" class="self-start sm:self-center inline-flex items-center px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
+                            ✓ 출발 전 준비물 체크하기
                         </button>
                     </div>
-                </div>
 
-                <!-- 체크리스트 항목들 -->
-                <div class="mt-5 space-y-3" id="checklist-items">
-                    <label class="flex items-start p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition select-none group">
-                        <input type="checkbox" class="visit-checkbox w-5 h-5 mt-0.5 rounded border-slate-300 text-primary-700 focus:ring-primary-600 cursor-pointer" onchange="updateChecklist()">
-                        <div class="ml-3.5">
-                            <span class="font-bold text-slate-800 text-sm sm:text-base group-hover:text-primary-800 transition">1. 사전 예약 신청 및 담당자 승인 확정</span>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">전화, 학교 홈페이지 또는 학교 앱으로 예약 후 '승인(확정)' 안내를 받았습니다.</p>
+                    <!-- 5단계 타임라인 스텝 -->
+                    <div class="mt-6 space-y-4">
+                        <!-- Step 1 -->
+                        <div class="flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
+                            <div class="w-9 h-9 rounded-xl bg-navy-800 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">1</div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">방문 사전 예약 신청</h3>
+                                    <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">방문 전 필수</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    전화, 학교 홈페이지 또는 학교 알림 앱(하이클래스·학교종이 등)으로 <strong>방문 일시·목적·면담 대상자</strong>를 미리 신청하고 담당자의 예약 확정 안내를 받습니다.
+                                </p>
+                            </div>
                         </div>
-                    </label>
 
-                    <label class="flex items-start p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition select-none group">
-                        <input type="checkbox" class="visit-checkbox w-5 h-5 mt-0.5 rounded border-slate-300 text-primary-700 focus:ring-primary-600 cursor-pointer" onchange="updateChecklist()">
-                        <div class="ml-3.5">
-                            <span class="font-bold text-slate-800 text-sm sm:text-base group-hover:text-primary-800 transition">2. 본인 확인용 신분증 지참</span>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">주민등록증, 운전면허증 등 사진이 부착된 신분증을 챙겼습니다.</p>
+                        <!-- Step 2 -->
+                        <div class="flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
+                            <div class="w-9 h-9 rounded-xl bg-navy-800 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">2</div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">정문 배움터지킴이실 도착 및 신원 확인</h3>
+                                    <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">신분증 지참</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    수업 중에는 후문·쪽문이 모두 폐쇄됩니다. 주 출입구인 <strong>정문 배움터지킴이실</strong>에 들러 방문 대장을 작성하고 <strong>신분증</strong>을 제시해 예약 여부를 확인받습니다.
+                                </p>
+                            </div>
                         </div>
-                    </label>
 
-                    <label class="flex items-start p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition select-none group">
-                        <input type="checkbox" class="visit-checkbox w-5 h-5 mt-0.5 rounded border-slate-300 text-primary-700 focus:ring-primary-600 cursor-pointer" onchange="updateChecklist()">
-                        <div class="ml-3.5">
-                            <span class="font-bold text-slate-800 text-sm sm:text-base group-hover:text-primary-800 transition">3. 주 출입구(지킴이실·안내실) 위치 확인</span>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">수업 중 폐쇄되는 후문·쪽문이 아닌 지정된 주 출입구로 방문할 예정입니다.</p>
+                        <!-- Step 3 -->
+                        <div class="flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
+                            <div class="w-9 h-9 rounded-xl bg-navy-700 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">3</div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">일일 방문증 발급 및 패용</h3>
+                                    <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">상시 패용 의무</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    신분증 확인 후 발급받은 <strong>일일 방문증(출입증)</strong>을 교내에 머무는 동안 외부에서 잘 보이도록 반드시 목에 걸어 패용합니다.
+                                </p>
+                            </div>
                         </div>
-                    </label>
 
-                    <label class="flex items-start p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition select-none group">
-                        <input type="checkbox" class="visit-checkbox w-5 h-5 mt-0.5 rounded border-slate-300 text-primary-700 focus:ring-primary-600 cursor-pointer" onchange="updateChecklist()">
-                        <div class="ml-3.5">
-                            <span class="font-bold text-slate-800 text-sm sm:text-base group-hover:text-primary-800 transition">4. 예약된 방문 시간 및 지정 장소 준수</span>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">약속된 시간에 맞춰 도착하며, 교실 무단 방문 없이 지정 상담실만 이용하겠습니다.</p>
+                        <!-- Step 4 -->
+                        <div class="flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
+                            <div class="w-9 h-9 rounded-xl bg-navy-700 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">4</div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">지정 장소 이동 및 상담 진행</h3>
+                                    <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">교실 출입 금지</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    <strong>1층 지정 상담실·민원실 등 사전 협의된 공간</strong>으로만 이동합니다. 수업 중인 교실이나 학생 생활 구역의 임의 출입은 엄격히 제한됩니다.
+                                </p>
+                            </div>
                         </div>
-                    </label>
-                </div>
 
-                <!-- 모두 완료 시 나타나는 안내 메시지 -->
-                <div id="checklist-complete-banner" class="hidden mt-5 p-4 rounded-xl bg-teal-50 border border-teal-200 text-teal-900 flex items-center space-x-3">
-                    <div class="w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
+                        <!-- Step 5 -->
+                        <div class="flex items-start gap-3.5 sm:gap-4 p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
+                            <div class="w-9 h-9 rounded-xl bg-slate-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">5</div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-slate-900 text-sm sm:text-base">방문증 반납 및 퇴교</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    용무가 끝나면 즉시 정문 안내실(지킴이실)로 돌아와 <strong>방문증을 반납</strong>하고 퇴교 시간을 기록한 뒤 신분증을 돌려받아 귀가합니다.
+                                </p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="text-sm">
-                        <strong class="block text-teal-950">방문 준비가 모두 완료되었습니다!</strong>
-                        <span>정문 안내실(지킴이실)에서 신분증을 제시하시고 일일 방문증을 발급받으시면 됩니다.</span>
+
+                    <!-- 핵심 약속 & 예약 면제 예외 안내 (2단 요약) -->
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 pt-5 border-t border-slate-100">
+                        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80">
+                            <h4 class="font-extrabold text-rose-900 text-xs sm:text-sm flex items-center mb-2">
+                                <span class="w-2 h-2 rounded-full bg-rose-600 mr-2"></span>
+                                출입이 제한·거부되는 경우
+                            </h4>
+                            <ul class="text-xs text-rose-950/85 space-y-1.5 leading-relaxed">
+                                <li>• 사전 예약 승인 없이 불시에 방문하거나 교실로 직접 이동하는 경우</li>
+                                <li>• 신분증 미지참·제시 거부 또는 방문 목적이 불명확한 경우</li>
+                                <li>• 폭언·욕설·협박 등 교육활동을 방해하는 행위 발생 시 (즉시 퇴거 조치)</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                            <h4 class="font-extrabold text-emerald-900 text-xs sm:text-sm flex items-center mb-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600 mr-2"></span>
+                                사전 예약이 면제되는 공식 예외
+                            </h4>
+                            <ul class="text-xs text-emerald-950/85 space-y-1.5 leading-relaxed">
+                                <li>• <strong>공식 학교 행사:</strong> 학부모 총회, 공개수업, 입학식·졸업식 등 (지정 구역 한정)</li>
+                                <li>• <strong>긴급·공무 상황:</strong> 응급환자 이송, 재난 대피, 경찰·소방 등 긴급 공무 수행</li>
+                                <li>※ 예외 시에도 정문 지킴이실 현장 출입 안내에 협조해 주세요.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 2: 긴급 조퇴·병원 동행 (간소화 3단계 + 원클릭 전화) -->
+            <div id="tab-panel-urgent" role="tabpanel" class="intent-tab-panel hidden tab-panel-animate mt-5">
+                <div class="bg-white rounded-3xl border border-amber-200 p-5 sm:p-7 shadow-soft">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-amber-100">
+                        <div>
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold mb-1.5">긴급·생활지도 예외 절차</span>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">갑작스러운 자녀 조퇴 및 병원 진료 동행</h2>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">별도의 예약 시스템 신청 없이 유선 협의만으로 빠르게 인계받으실 수 있습니다.</p>
+                        </div>
+                        <div class="flex gap-2 shrink-0">
+                            <a href="tel:02-000-0001" class="inline-flex items-center px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold shadow-sm transition">
+                                📞 교무실 전화
+                            </a>
+                            <a href="tel:02-000-0004" class="inline-flex items-center px-3.5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition">
+                                🩺 보건실 전화
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 간소화 3단계 -->
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/50 border border-amber-200/80">
+                            <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-extrabold mb-3">STEP 1</span>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-1.5">담임·보건실 사전 유선 연락</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                출발 전 교무실 또는 보건실로 전화하여 조퇴 사유와 도착 예정 시각을 먼저 알려주세요. 담임교사가 학생의 하교 준비를 돕습니다.
+                            </p>
+                        </div>
+
+                        <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/50 border border-amber-200/80">
+                            <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-extrabold mb-3">STEP 2</span>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-1.5">정문 지킴이실 신원 확인</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                정문 배움터지킴이실에서 보호자 <strong>신분증 확인 및 방문 대장 작성</strong> 후 일일 방문증을 패용합니다. (교실 직접 방문은 불가합니다.)
+                            </p>
+                        </div>
+
+                        <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/50 border border-amber-200/80">
+                            <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-extrabold mb-3">STEP 3</span>
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-1.5">지정 인계 장소에서 학생 동행</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                보건실 또는 1층 안내실(상담실)에서 담임·보건교사 확인 하에 안전하게 자녀를 인계받고, 방문증을 반납한 뒤 함께 귀가합니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 3: 준비물·물품 전달 (교실 출입 불필요, 지킴이실 보관 절차) -->
+            <div id="tab-panel-delivery" role="tabpanel" class="intent-tab-panel hidden tab-panel-animate mt-5">
+                <div class="bg-white rounded-3xl border border-emerald-200 p-5 sm:p-7 shadow-soft">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-emerald-100">
+                        <div>
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold mb-1.5">사전 예약 불필요 · 비대면 전달</span>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">준비물 · 도시락 · 우산 등 물품 전달 안내</h2>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">수업 방해와 안전사고 예방을 위해 학부모님의 교실 출입 없이 정문에서 안전하게 전달합니다.</p>
+                        </div>
+                        <a href="tel:02-000-0003" class="self-start sm:self-center inline-flex items-center px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition shrink-0">
+                            📞 배움터지킴이실 문의
+                        </a>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200/70 space-y-3">
+                            <h3 class="font-extrabold text-emerald-950 text-sm sm:text-base">이용 방법 (30초 완료)</h3>
+                            <ol class="text-xs sm:text-sm text-slate-700 space-y-2.5 leading-relaxed list-decimal list-inside">
+                                <li>물품 겉면에 <strong>학년 · 반 · 학생 이름</strong>을 크게 적어주세요. (지킴이실에도 메모지와 펜이 비치되어 있습니다.)</li>
+                                <li>별도의 방문 예약이나 신분증 보관 없이 <strong>정문 배움터지킴이실 전달함</strong>에 맡겨주세요.</li>
+                                <li>쉬는 시간 또는 점심시간에 학생이 직접 수령하거나, 저학년의 경우 교직원이 교실로 안전하게 전달합니다.</li>
+                            </ol>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">물품 전달 가능 시간 및 유의사항</h3>
+                            <ul class="text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed">
+                                <li class="flex items-start">
+                                    <span class="text-emerald-600 font-bold mr-2">✓</span>
+                                    <span><strong>접수 시간:</strong> 평일 08:30 ~ 16:00 (정문 배움터지킴이실)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-amber-600 font-bold mr-2">!</span>
+                                    <span><strong>변질 우려 음식물 제한:</strong> 위생 안전을 위해 상하기 쉬운 외부 배달 음식이나 음료 반입은 제한됩니다.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-rose-600 font-bold mr-2">✕</span>
+                                    <span>물품 전달을 이유로 복도나 교실 앞까지 직접 올라가시는 것은 허용되지 않습니다.</span>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. 자주 묻는 질문 (FAQ 아코디언) -->
-        <section id="faq" class="scroll-mt-20">
-            <div class="mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Frequently Asked Questions</span>
-                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">학부모 자주 묻는 질문 (FAQ)</h3>
+        <!-- 4. 인포그래픽 스타일 SVG 출입 동선 미니 약도 (Wayfinding Map) -->
+        <section id="wayfinding-section" class="scroll-mt-20">
+            <div class="mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-navy-600">Campus Wayfinding Map</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-1">한눈에 보는 교내 출입 동선 안내도</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">방문객은 아래의 지정된 안전 동선(파란색 경로)을 따라서만 이동하실 수 있습니다.</p>
             </div>
 
-            <div class="space-y-3" id="faq-container">
-                <!-- FAQ 1 -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition" aria-expanded="false">
-                        <span class="font-bold text-slate-900 text-sm sm:text-base flex items-center">
-                            <span class="text-primary-600 font-extrabold mr-2.5">Q.</span>
-                            급하게 아이에게 준비물이나 도시락, 약을 전달해야 할 때는 어떻게 하나요?
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-7 shadow-soft">
+                <!-- 반응형 SVG 미니 약도 -->
+                <div class="w-full overflow-hidden rounded-2xl bg-slate-50 border border-slate-200/70 p-2 sm:p-4">
+                    <svg viewBox="0 0 800 390" class="w-full h-auto select-none" role="img" aria-label="학교 정문에서 배움터지킴이실을 거쳐 본관 1층 지정 상담실로 이동하는 교내 출입 동선도">
+                        <defs>
+                            <!-- 화살표 마커 -->
+                            <marker id="arrow-navy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#16365e" />
+                            </marker>
+                            <!-- 제한 구역 빗금 패턴 -->
+                            <pattern id="restricted-hatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                                <line x1="0" y1="0" x2="0" y2="12" stroke="#fda4af" stroke-width="2" />
+                            </pattern>
+                        </defs>
+
+                        <!-- 배경 잔디/운동장 영역 -->
+                        <rect x="16" y="16" width="768" height="358" rx="20" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+                        <!-- 상단: 본관 건물 영역 -->
+                        <rect x="40" y="34" width="720" height="145" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                        <text x="62" y="62" font-size="14" font-weight="800" fill="#0f2542">본관 건물 (Main Building)</text>
+
+                        <!-- 본관 좌측: 2~4층 교실 및 학생 생활 구역 (출입 제한 구역) -->
+                        <rect x="60" y="76" width="380" height="86" rx="12" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5" />
+                        <rect x="60" y="76" width="380" height="86" rx="12" fill="url(#restricted-hatch)" opacity="0.35" />
+                        <g transform="translate(80, 102)">
+                            <rect x="0" y="-12" width="84" height="22" rx="6" fill="#e11d48" />
+                            <text x="42" y="3" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">출입 제한 구역</text>
+                            <text x="96" y="3" font-size="14" font-weight="800" fill="#881337">2~4층 일반 교실 · 복도 · 급식실</text>
+                            <text x="0" y="28" font-size="12" font-weight="500" fill="#9f1239">학생 수업권 보호 및 안전을 위해 학부모·외부인 임의 출입 금지</text>
+                        </g>
+
+                        <!-- 본관 우측: 1층 지정 상담실 · 민원실 (허용 구역) -->
+                        <rect x="462" y="76" width="278" height="86" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2" />
+                        <g transform="translate(480, 102)">
+                            <rect x="0" y="-12" width="74" height="22" rx="6" fill="#059669" />
+                            <text x="37" y="3" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">목적지 (허용)</text>
+                            <text x="84" y="3" font-size="14" font-weight="800" fill="#064e3b">1층 지정 상담실 · 민원실</text>
+                            <text x="0" y="28" font-size="12" font-weight="600" fill="#065f46">방문증 패용 후 사전 협의된 공간만 이용</text>
+                        </g>
+
+                        <!-- 하단 좌측: 교내 주차 불가 구역 -->
+                        <rect x="40" y="215" width="245" height="135" rx="16" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="6 4" />
+                        <circle cx="72" cy="248" r="14" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2" />
+                        <line x1="63" y1="239" x2="81" y2="257" stroke="#f43f5e" stroke-width="2.5" />
+                        <text x="95" y="253" font-size="14" font-weight="800" fill="#9f1239">교내 외부 차량 주차 불가</text>
+                        <text x="60" y="282" font-size="12" font-weight="500" fill="#881337">• 학생 통학 안전을 위해 진입 전면 통제</text>
+                        <text x="60" y="303" font-size="12" font-weight="500" fill="#881337">• 대중교통 또는 인근 공영주차장 이용</text>
+                        <text x="60" y="324" font-size="11" font-weight="600" fill="#be123c">(장애인 등록 차량 및 공무 차량 제외)</text>
+
+                        <!-- 하단 중앙: 후문·쪽문 폐쇄 안내 -->
+                        <rect x="305" y="275" width="165" height="75" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+                        <text x="387" y="305" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">후문 · 쪽문 상시 폐쇄</text>
+                        <text x="387" y="326" text-anchor="middle" font-size="11" font-weight="500" fill="#64748b">수업 시간 중 출입 불가</text>
+
+                        <!-- 하단 우측: Step 1 정문 진입 -->
+                        <rect x="520" y="292" width="220" height="58" rx="14" fill="#0f2542" />
+                        <text x="630" y="317" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">① 정문 (주 출입구) 도착</text>
+                        <text x="630" y="336" text-anchor="middle" font-size="11" font-weight="500" fill="#bfdbfe">사전 예약자 전용 진입로</text>
+
+                        <!-- 중단 우측: Step 2 배움터지킴이실 -->
+                        <rect x="520" y="202" width="220" height="62" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+                        <text x="630" y="228" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">② 배움터지킴이실 (안내실)</text>
+                        <text x="630" y="248" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">신분증 확인 · 대장 작성 · 방문증 패용</text>
+
+                        <!-- 연결 동선 화살표 (정문 -> 지킴이실 -> 1층 상담실) -->
+                        <line x1="630" y1="292" x2="630" y2="271" stroke="#16365e" stroke-width="3.5" marker-end="url(#arrow-navy)" />
+                        <line x1="630" y1="202" x2="630" y2="170" stroke="#16365e" stroke-width="3.5" marker-end="url(#arrow-navy)" />
+                    </svg>
+                </div>
+
+                <!-- 약도 하단 범례 -->
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 px-1">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <span class="inline-flex items-center font-semibold"><span class="w-3 h-3 rounded-sm bg-navy-800 mr-1.5"></span>지정 이동 경로</span>
+                        <span class="inline-flex items-center font-semibold"><span class="w-3 h-3 rounded-sm bg-emerald-500 mr-1.5"></span>상담 허용 구역</span>
+                        <span class="inline-flex items-center font-semibold"><span class="w-3 h-3 rounded-sm bg-rose-500 mr-1.5"></span>교실·주차 제한 구역</span>
+                    </div>
+                    <span class="text-slate-400">※ 용무 종료 후 동일 경로로 지킴이실에 방문증을 반납해 주세요.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 시각화된 일과 타임라인 & 학교 이용 안내 (연락처 · 주차) -->
+        <section id="hours-contact-section" class="scroll-mt-20 space-y-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-navy-600">Schedule & Quick Contact</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-1">시간대별 출입 운영 및 부서별 바로연결</h2>
+            </div>
+
+            <!-- 5-1. 가로형 일과 타임라인 바 -->
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-soft">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">평일 출입구 운영 타임라인</h3>
+                    <span class="text-xs font-semibold text-slate-500">주말·공휴일은 교내 출입이 전면 통제됩니다.</span>
+                </div>
+
+                <!-- 데스크톱/모바일 통합 시각적 타임라인 바 -->
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 sm:gap-2">
+                    <!-- 구간 1: 등교 시간 -->
+                    <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-extrabold text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded-md">등교 지도</span>
+                                <span class="text-xs font-bold text-amber-900">08:00~08:40</span>
+                            </div>
+                            <p class="font-bold text-slate-900 text-sm">학생 등교 집중 시간</p>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">안전한 등교 지도를 위해 학부모·외부인 건물 진입 제한</p>
+                    </div>
+
+                    <!-- 구간 2: 정규 수업 통제 시간 (가장 강조) -->
+                    <div class="p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-extrabold text-white bg-rose-600 px-2 py-0.5 rounded-md">엄격 통제</span>
+                                <span class="text-xs font-extrabold text-rose-800">08:40~16:30</span>
+                            </div>
+                            <p class="font-extrabold text-rose-950 text-sm">정규 수업 시간</p>
+                        </div>
+                        <p class="text-xs text-rose-900/90 mt-2 leading-relaxed">전 출입문 폐쇄 · <strong>사전 예약 승인자만</strong> 정문 지킴이실 확인 후 출입</p>
+                    </div>
+
+                    <!-- 구간 3: 방과 후 시간 -->
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-extrabold text-emerald-800 bg-emerald-200/70 px-2 py-0.5 rounded-md">방과 후</span>
+                                <span class="text-xs font-bold text-emerald-900">16:30~19:00</span>
+                            </div>
+                            <p class="font-bold text-slate-900 text-sm">방과후·돌봄 하교</p>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">돌봄교실 하교 동행 보호자 등 사전 등록 인원 안내실 확인 후 출입</p>
+                    </div>
+
+                    <!-- 구간 4: 야간 폐쇄 시간 -->
+                    <div class="p-3.5 rounded-2xl bg-slate-100 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-extrabold text-slate-700 bg-slate-200 px-2 py-0.5 rounded-md">야간 폐쇄</span>
+                                <span class="text-xs font-bold text-slate-700">19:00 이후</span>
+                            </div>
+                            <p class="font-bold text-slate-900 text-sm">교내 보안 경비 가동</p>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">모든 출입문 잠금 및 무인 보안 시스템 가동 (외부인 출입 불가)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5-2. 부서별 원클릭 전화 연결 카드 (교무실, 행정실, 배움터지킴이실) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- 교무실 -->
+                <a href="tel:02-000-0001" class="group bg-white rounded-3xl border border-slate-200/90 p-5 shadow-soft hover:border-navy-600 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-navy-50 text-navy-800 text-xs font-bold">상담 · 조퇴 예약</span>
+                            <span class="w-9 h-9 rounded-2xl bg-navy-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">교무실</h3>
+                        <p class="text-xs text-slate-500 mt-1">담임·교과 상담 일정 조율 및 학사 문의</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-base font-extrabold text-navy-800">02-000-0001</span>
+                        <span class="text-xs font-bold text-navy-600 group-hover:translate-x-0.5 transition-transform">전화걸기 &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 행정실 -->
+                <a href="tel:02-000-0002" class="group bg-white rounded-3xl border border-slate-200/90 p-5 shadow-soft hover:border-navy-600 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-navy-50 text-navy-800 text-xs font-bold">제증명 · 일반 민원</span>
+                            <span class="w-9 h-9 rounded-2xl bg-navy-50 text-navy-800 group-hover:bg-navy-800 group-hover:text-white flex items-center justify-center transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">행정실</h3>
+                        <p class="text-xs text-slate-500 mt-1">각종 증명서 발급 및 시설·행정 안내</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-base font-extrabold text-navy-800">02-000-0002</span>
+                        <span class="text-xs font-bold text-navy-600 group-hover:translate-x-0.5 transition-transform">전화걸기 &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 배움터지킴이실 -->
+                <a href="tel:02-000-0003" class="group bg-white rounded-3xl border border-slate-200/90 p-5 shadow-soft hover:border-emerald-600 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold">정문 출입 · 물품 전달</span>
+                            <span class="w-9 h-9 rounded-2xl bg-emerald-50 text-emerald-700 group-hover:bg-emerald-700 group-hover:text-white flex items-center justify-center transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">배움터지킴이실</h3>
+                        <p class="text-xs text-slate-500 mt-1">정문 도착 확인, 물품 보관 및 긴급 호출</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-base font-extrabold text-emerald-800">02-000-0003</span>
+                        <span class="text-xs font-bold text-emerald-700 group-hover:translate-x-0.5 transition-transform">전화걸기 &rarr;</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 5-3. 교내 주차 전면 제한 및 대중교통 안내 배너 -->
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">교내 외부 차량 주차 전면 제한 및 대중교통 권장</h3>
+                        <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[11px] font-bold">주차 불가</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        학생들의 안전한 등하교와 교내 교통사고 예방을 위해 <strong>학부모 및 방문객 차량의 교내 진입과 주차를 전면 제한</strong>하고 있습니다. 방문 시 대중교통을 이용해 주시고, 부득이하게 차량을 이용하실 경우 어린이보호구역(스쿨존) 불법 주정차 단속을 피해 인근 공영주차장을 이용해 주세요.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 자주 묻는 질문 (FAQ 4종 아코디언) -->
+        <section id="faq-section" class="scroll-mt-20">
+            <div class="mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-navy-600">Frequently Asked Questions</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-1">학부모님들이 자주 묻는 질문</h2>
+            </div>
+
+            <div class="space-y-3">
+                <!-- Q1 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-soft">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition" aria-expanded="false">
+                        <span class="font-bold text-slate-900 text-sm sm:text-base flex items-start">
+                            <span class="text-navy-700 font-extrabold mr-2.5 shrink-0">Q1.</span>
+                            <span>아이가 잊어버린 준비물이나 도시락만 잠깐 전달하고 싶은데 예약해야 하나요?</span>
                         </span>
                         <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
-                    <div class="faq-answer hidden px-5 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
-                        <strong class="text-slate-800">A.</strong> 물품 전달 목적만으로는 교실이나 복도 출입이 허용되지 않습니다. 주 출입구(지킴이실·안내실) 또는 행정실에 학년·반·학생 이름을 적어 물품을 맡겨주시면, 쉬는 시간을 이용해 학생이 직접 수령하거나 교직원을 통해 안전하게 전달됩니다.
+                    <div class="faq-answer hidden px-5 pb-5 pt-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/60">
+                        <strong class="text-navy-900">A.</strong> 단순 물품 전달 목적만으로는 교실이나 복도 출입이 허용되지 않습니다. 별도의 방문 예약 없이 <strong>정문 배움터지킴이실(안내실)</strong>에 학년·반·학생 이름을 적어 물품을 맡겨주시면, 쉬는 시간을 이용해 학생이 직접 수령하거나 교직원을 통해 안전하게 전달됩니다.
                     </div>
                 </div>
 
-                <!-- FAQ 2 -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition" aria-expanded="false">
-                        <span class="font-bold text-slate-900 text-sm sm:text-base flex items-center">
-                            <span class="text-primary-600 font-extrabold mr-2.5">Q.</span>
-                            실물 신분증을 안 가져왔을 때 모바일 신분증도 인정되나요?
+                <!-- Q2 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-soft">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition" aria-expanded="false">
+                        <span class="font-bold text-slate-900 text-sm sm:text-base flex items-start">
+                            <span class="text-navy-700 font-extrabold mr-2.5 shrink-0">Q2.</span>
+                            <span>모바일 신분증(정부24, PASS 등)도 인정되나요?</span>
                         </span>
                         <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
-                    <div class="faq-answer hidden px-5 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
-                        <strong class="text-slate-800">A.</strong> 정부 공식 앱(모바일 운전면허증, 정부24 주민등록증 모바일 확인서비스, PASS 앱 등)을 통한 실시간 신원 확인은 가능합니다(단순 캡처 사진은 불가). 다만, 일일 방문증 발급 시 신분증 보관이 원칙인 학교의 경우 대체 확인 절차가 필요할 수 있으니 가급적 실물 신분증을 지참해 주세요.
+                    <div class="faq-answer hidden px-5 pb-5 pt-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/60">
+                        <strong class="text-navy-900">A.</strong> 정부 공식 앱(모바일 운전면허증, 정부24 주민등록증 모바일 확인서비스, PASS 앱 등)을 통한 실시간 신원 확인은 가능합니다(단순 캡처 화면이나 사진은 불가). 다만, 일일 방문증 발급 시 실물 신분증 보관을 원칙으로 운영하는 경우가 많으므로 가급적 <strong>실물 신분증 지참</strong>을 권장합니다.
                     </div>
                 </div>
 
-                <!-- FAQ 3 -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition" aria-expanded="false">
-                        <span class="font-bold text-slate-900 text-sm sm:text-base flex items-center">
-                            <span class="text-primary-600 font-extrabold mr-2.5">Q.</span>
-                            학부모 공개수업이나 학부모 총회 때도 개별 사전 예약을 해야 하나요?
+                <!-- Q3 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-soft">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition" aria-expanded="false">
+                        <span class="font-bold text-slate-900 text-sm sm:text-base flex items-start">
+                            <span class="text-navy-700 font-extrabold mr-2.5 shrink-0">Q3.</span>
+                            <span>예약한 시간보다 일찍 도착하거나 늦어질 경우 어떻게 하나요?</span>
                         </span>
                         <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
-                    <div class="faq-answer hidden px-5 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
-                        <strong class="text-slate-800">A.</strong> 학교에서 가정통신문 등으로 공식 초청한 행사(학부모 총회, 공개수업, 입학식·졸업식 등)는 사전 예약이 면제됩니다. 다만, 행사 당일에도 출입 명부 작성이나 학부모 명찰(출입증) 패용을 요구할 수 있으며, 행사 지정 장소 외 다른 구역 이동은 제한됩니다.
+                    <div class="faq-answer hidden px-5 pb-5 pt-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/60">
+                        <strong class="text-navy-900">A.</strong> 예약 시간보다 일찍 도착하신 경우 교사 수업 및 학사 일정 보호를 위해 교내 조기 입장이 제한될 수 있으니 정문 안내실 인근 지정 대기 장소에서 대기해 주시기 바랍니다. 불가피하게 늦어질 경우에는 사전에 <strong>교무실 또는 담당 교사에게 연락</strong>하여 일정을 다시 조율해 주셔야 원활한 출입이 가능합니다.
                     </div>
                 </div>
 
-                <!-- FAQ 4 -->
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition" aria-expanded="false">
-                        <span class="font-bold text-slate-900 text-sm sm:text-base flex items-center">
-                            <span class="text-primary-600 font-extrabold mr-2.5">Q.</span>
-                            아이가 갑자기 아파서 조퇴시켜 데려가야 할 때는 어떻게 출입하나요?
+                <!-- Q4 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-soft">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition" aria-expanded="false">
+                        <span class="font-bold text-slate-900 text-sm sm:text-base flex items-start">
+                            <span class="text-navy-700 font-extrabold mr-2.5 shrink-0">Q4.</span>
+                            <span>자녀의 갑작스러운 조퇴나 병원 진료 동행을 위해 방문할 때도 사전 예약이 필요한가요?</span>
                         </span>
                         <svg class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
-                    <div class="faq-answer hidden px-5 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
-                        <strong class="text-slate-800">A.</strong> 보건교사 또는 담임교사로부터 조퇴 연락을 받으신 경우 긴급 상황에 해당하여 사전 예약 없이 출입이 가능합니다. 주 출입구(지킴이실·안내실)에서 학생 조퇴 인계 목적을 말씀하시고 신원 확인 후 보건실 또는 지정 대기 장소로 이동해 주세요.
+                    <div class="faq-answer hidden px-5 pb-5 pt-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/60">
+                        <strong class="text-navy-900">A.</strong> 사전에 <strong>담임교사 또는 보건실과 유선으로 연락하여 협의된 경우</strong> 긴급·생활지도 사유로 별도의 사전예약 시스템 신청 없이 출입이 가능합니다. 다만, 이 경우에도 <strong>정문 배움터지킴이실에서 신분증 확인, 방문 대장 작성 및 일일 방문증 패용 절차</strong>는 동일하게 거쳐야 합니다.
                     </div>
                 </div>
             </div>
@@ -475,24 +683,247 @@
     </main>
 
     <!-- 푸터 -->
-    <footer class="bg-slate-900 text-slate-400 py-8 px-4 sm:px-6 mt-12">
-        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-            <div class="text-center sm:text-left">
-                <p class="font-bold text-slate-200">학부모 학교 방문 절차 안내</p>
-                <p class="mt-1 text-slate-400">우리 아이들의 안전한 교육환경 조성을 위해 학부모님의 적극적인 협조에 감사드립니다.</p>
-            </div>
-            <div class="flex items-center space-x-3">
-                <a href="#" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
-                    맨 위로 &uarr;
-                </a>
-            </div>
+    <footer class="max-w-4xl mx-auto px-4 sm:px-6 mt-14 pt-8 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1 leading-relaxed">
+            <p class="font-bold text-slate-700">학부모 학교 방문 안내 포털 · 안전한 배움터를 위한 약속</p>
+            <p>본 안내는 교육부 「교내 외부인 출입 관리 가이드라인」을 바탕으로 제작되었으며, 학교별 세부 운영 방식에 따라 예약 채널이나 보안 절차가 일부 다를 수 있습니다.</p>
         </div>
+        <a href="#" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold shrink-0 transition">
+            맨 위로 &uarr;
+        </a>
     </footer>
 
-    <!-- 인터랙티브 기능 스크립트 -->
+    <!-- 7. 모바일 하단 고정 퀵 액션 바 (Sticky Bottom Bar - Thumb Zone 최적화) -->
+    <div id="mobile-quick-bar" class="fixed bottom-0 inset-x-0 z-40 bg-white/85 backdrop-blur-xl border-t border-slate-200/90 px-4 py-3 shadow-sheet">
+        <div class="max-w-4xl mx-auto flex items-center gap-2.5 sm:gap-4">
+            <!-- 좌측: 지킴이실 바로전화 -->
+            <a href="tel:02-000-0003" class="flex-1 inline-flex items-center justify-center py-3 px-3 sm:px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-900 font-extrabold text-xs sm:text-sm transition">
+                <span class="mr-1.5 text-base">📞</span>
+                <span>지킴이실 바로전화</span>
+            </a>
+
+            <!-- 우측: 방문 준비물 점검 (진행률 뱃지 포함) -->
+            <button type="button" onclick="openChecklistModal()" class="flex-[1.3] inline-flex items-center justify-center py-3 px-4 sm:px-6 rounded-2xl bg-navy-800 hover:bg-navy-700 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm shadow-md transition">
+                <span class="mr-1.5 text-base">✅</span>
+                <span>방문 준비물 점검</span>
+                <span id="bottom-progress-badge" class="ml-2 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[11px] font-extrabold">
+                    0/4
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 8. 체크리스트 바텀 시트 (모달) -->
+    <div id="checklist-modal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- 어두운 반투명 배경 (클릭 시 닫힘) -->
+        <div id="checklist-backdrop" onclick="closeChecklistModal()" class="fixed inset-0 bg-navy-900/50 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
+
+        <!-- 하단에서 올라오는 시트 패널 -->
+        <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center pointer-events-none">
+            <div id="checklist-sheet" class="pointer-events-auto w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-sheet border border-slate-200 p-5 sm:p-7 transform translate-y-full sm:translate-y-4 sm:opacity-0 transition-all duration-300 ease-out max-h-[90vh] overflow-y-auto">
+                
+                <!-- 모바일 바텀 시트 상단 핸들 바 -->
+                <div class="w-12 h-1.5 rounded-full bg-slate-200 mx-auto mb-4 sm:hidden"></div>
+
+                <!-- 모달 헤더 -->
+                <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-700">출발 전 10초 자가점검</span>
+                        <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold text-navy-900 mt-0.5">방문 준비물 체크리스트</h3>
+                    </div>
+                    <button type="button" onclick="closeChecklistModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 transition" aria-label="창 닫기">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 실시간 진행률 바 -->
+                <div class="mt-4">
+                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                        <span class="text-slate-500">준비 완료율</span>
+                        <span id="modal-progress-text" class="text-navy-800">0 / 4 완료 (0%)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="modal-progress-bar" class="h-full w-0 bg-emerald-500 rounded-full transition-all duration-300"></div>
+                    </div>
+                </div>
+
+                <!-- 체크리스트 4개 항목 -->
+                <div class="mt-5 space-y-2.5">
+                    <label class="flex items-start p-3.5 rounded-2xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition select-none">
+                        <input type="checkbox" class="visit-checkbox w-5 h-5 mt-0.5 rounded-md border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" onchange="updateChecklist()">
+                        <div class="ml-3">
+                            <span class="font-bold text-slate-900 text-sm block">1. 사전 예약 확정 문자·알림 확인</span>
+                            <span class="text-xs text-slate-500 mt-0.5 block">담임교사 또는 담당 부서와 방문 일시 협의를 마쳤습니다.</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-3.5 rounded-2xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition select-none">
+                        <input type="checkbox" class="visit-checkbox w-5 h-5 mt-0.5 rounded-md border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" onchange="updateChecklist()">
+                        <div class="ml-3">
+                            <span class="font-bold text-slate-900 text-sm block">2. 실물 신분증 지참 여부</span>
+                            <span class="text-xs text-slate-500 mt-0.5 block">주민등록증, 운전면허증 등 신원 확인용 실물 신분증을 챙겼습니다.</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-3.5 rounded-2xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition select-none">
+                        <input type="checkbox" class="visit-checkbox w-5 h-5 mt-0.5 rounded-md border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" onchange="updateChecklist()">
+                        <div class="ml-3">
+                            <span class="font-bold text-slate-900 text-sm block">3. 지정 방문 시간 및 정문 출입 준수</span>
+                            <span class="text-xs text-slate-500 mt-0.5 block">약속된 시간에 맞춰 정문 배움터지킴이실로 방문합니다.</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-3.5 rounded-2xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition select-none">
+                        <input type="checkbox" class="visit-checkbox w-5 h-5 mt-0.5 rounded-md border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" onchange="updateChecklist()">
+                        <div class="ml-3">
+                            <span class="font-bold text-slate-900 text-sm block">4. 일일 방문증 상시 패용 및 지정 구역 이용 숙지</span>
+                            <span class="text-xs text-slate-500 mt-0.5 block">교내에서 방문증을 목에 걸고, 교실 무단 출입을 하지 않습니다.</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- 4/4 완료 축하 안내 -->
+                <div id="modal-complete-banner" class="hidden mt-4 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs sm:text-sm flex items-center gap-3">
+                    <span class="text-xl shrink-0">🎉</span>
+                    <div>
+                        <strong class="block font-extrabold text-emerald-900">방문 준비가 모두 완료되었습니다!</strong>
+                        <span class="text-emerald-800 text-xs">정문 배움터지킴이실에서 신분증을 제시해 주세요.</span>
+                    </div>
+                </div>
+
+                <!-- 모달 하단 액션 버튼 -->
+                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <button type="button" onclick="resetChecklist()" class="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 transition">
+                        선택 초기화
+                    </button>
+                    <button type="button" onclick="closeChecklistModal()" class="flex-1 py-3 px-5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-sm font-extrabold transition">
+                        확인 완료
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 인터랙션 로직 -->
     <script>
         /**
-         * 방문 전 자가점검 체크리스트 상태 업데이트 함수
+         * 1. 실시간 요일 및 시각 기반 출입 운영 상태 판별
+         */
+        function updateLiveAccessStatus() {
+            const now = new Date();
+            const day = now.getDay(); // 0(일) ~ 6(토)
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const totalMinutes = hours * 60 + minutes;
+
+            const badge = document.getElementById('live-status-badge');
+            const dot = document.getElementById('live-status-dot');
+            const text = document.getElementById('live-status-text');
+            const clockText = document.getElementById('live-clock-text');
+
+            const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+            const pad = (n) => String(n).padStart(2, '0');
+            clockText.textContent = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())} (${dayNames[day]}) ${pad(hours)}:${pad(minutes)} 기준`;
+
+            // 기본 클래스 초기화
+            badge.className = 'inline-flex items-center px-3.5 py-2 rounded-2xl backdrop-blur-md border text-xs sm:text-sm font-bold shadow-sm transition-colors';
+            dot.className = 'w-2.5 h-2.5 rounded-full mr-2.5 animate-pulse shrink-0';
+
+            if (day === 0 || day === 6) {
+                // 주말
+                badge.classList.add('bg-rose-500/20', 'border-rose-300/40', 'text-rose-100');
+                dot.classList.add('bg-rose-400');
+                text.textContent = '주말·휴일 · 교내 출입 전면 통제';
+            } else if (totalMinutes >= 8 * 60 && totalMinutes < 8 * 60 + 40) {
+                // 등교 시간 (08:00 ~ 08:40)
+                badge.classList.add('bg-amber-500/20', 'border-amber-300/40', 'text-amber-100');
+                dot.classList.add('bg-amber-400');
+                text.textContent = '등교 집중 시간 (08:00~08:40) · 외부인 건물 진입 제한';
+            } else if (totalMinutes >= 8 * 60 + 40 && totalMinutes < 16 * 60 + 30) {
+                // 정규 수업 시간 (08:40 ~ 16:30)
+                badge.classList.add('bg-rose-500/25', 'border-rose-300/45', 'text-rose-100');
+                dot.classList.add('bg-rose-400');
+                text.textContent = '현재 정규수업 중 · 사전 예약자만 출입 가능';
+            } else if (totalMinutes >= 16 * 60 + 30 && totalMinutes < 19 * 60) {
+                // 방과 후 시간 (16:30 ~ 19:00)
+                badge.classList.add('bg-emerald-500/20', 'border-emerald-300/40', 'text-emerald-100');
+                dot.classList.add('bg-emerald-400');
+                text.textContent = '방과 후 시간 · 안내실 확인 후 출입 가능';
+            } else {
+                // 야간 폐쇄 시간 (19:00 이후 ~ 08:00 이전)
+                badge.classList.add('bg-slate-500/30', 'border-slate-300/30', 'text-slate-200');
+                dot.classList.add('bg-slate-400');
+                text.textContent = '야간 보안 경비 시간 · 교내 출입 통제';
+            }
+        }
+
+        /**
+         * 2. 방문 목적별 빠른 길찾기 탭 전환
+         */
+        function switchIntentTab(targetKey) {
+            const keys = ['general', 'urgent', 'delivery'];
+
+            keys.forEach((key) => {
+                const btn = document.getElementById(`tab-btn-${key}`);
+                const panel = document.getElementById(`tab-panel-${key}`);
+
+                if (key === targetKey) {
+                    btn.setAttribute('aria-selected', 'true');
+                    btn.classList.add('bg-navy-800', 'text-white', 'shadow-sm', 'font-extrabold');
+                    btn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'font-bold');
+
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.setAttribute('aria-selected', 'false');
+                    btn.classList.remove('bg-navy-800', 'text-white', 'shadow-sm', 'font-extrabold');
+                    btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'font-bold');
+
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        /**
+         * 3. 체크리스트 바텀 시트(모달) 열기 및 닫기
+         */
+        function openChecklistModal() {
+            const modal = document.getElementById('checklist-modal');
+            const backdrop = document.getElementById('checklist-backdrop');
+            const sheet = document.getElementById('checklist-sheet');
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                backdrop.classList.add('opacity-100');
+
+                sheet.classList.remove('translate-y-full', 'sm:translate-y-4', 'sm:opacity-0');
+                sheet.classList.add('translate-y-0', 'sm:translate-y-0', 'sm:opacity-100');
+            });
+        }
+
+        function closeChecklistModal() {
+            const modal = document.getElementById('checklist-modal');
+            const backdrop = document.getElementById('checklist-backdrop');
+            const sheet = document.getElementById('checklist-sheet');
+
+            backdrop.classList.remove('opacity-100');
+            backdrop.classList.add('opacity-0');
+
+            sheet.classList.remove('translate-y-0', 'sm:translate-y-0', 'sm:opacity-100');
+            sheet.classList.add('translate-y-full', 'sm:translate-y-4', 'sm:opacity-0');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 280);
+        }
+
+        /**
+         * 4. 체크리스트 상태 및 진행률 동기화
          */
         function updateChecklist() {
             const checkboxes = document.querySelectorAll('.visit-checkbox');
@@ -500,58 +931,69 @@
             let checkedCount = 0;
 
             checkboxes.forEach((cb) => {
-                const parentLabel = cb.closest('label');
+                const label = cb.closest('label');
                 if (cb.checked) {
                     checkedCount++;
-                    parentLabel.classList.add('bg-primary-50/60', 'border-primary-300');
-                    parentLabel.classList.remove('border-slate-200');
+                    label.classList.add('bg-emerald-50/60', 'border-emerald-300');
+                    label.classList.remove('border-slate-200');
                 } else {
-                    parentLabel.classList.remove('bg-primary-50/60', 'border-primary-300');
-                    parentLabel.classList.add('border-slate-200');
+                    label.classList.remove('bg-emerald-50/60', 'border-emerald-300');
+                    label.classList.add('border-slate-200');
                 }
             });
 
-            // 진행률 배지 텍스트 업데이트
-            const progressText = document.getElementById('checklist-progress-text');
-            progressText.textContent = `${checkedCount} / ${total} 완료`;
+            const pct = Math.round((checkedCount / total) * 100);
+            const badgeText = `${checkedCount}/${total}`;
 
-            // 모두 체크되었을 때 완료 배너 표시
-            const completeBanner = document.getElementById('checklist-complete-banner');
+            // 모달 내부 및 상단·하단 뱃지 동시 업데이트
+            document.getElementById('modal-progress-text').textContent = `${checkedCount} / ${total} 완료 (${pct}%)`;
+            document.getElementById('modal-progress-bar').style.width = `${pct}%`;
+            document.getElementById('bottom-progress-badge').textContent = badgeText;
+            document.getElementById('header-progress-badge').textContent = badgeText;
+
+            const completeBanner = document.getElementById('modal-complete-banner');
             if (checkedCount === total) {
                 completeBanner.classList.remove('hidden');
-                progressText.classList.remove('bg-primary-50', 'text-primary-700', 'border-primary-100');
-                progressText.classList.add('bg-teal-100', 'text-teal-800', 'border-teal-200');
             } else {
                 completeBanner.classList.add('hidden');
-                progressText.classList.add('bg-primary-50', 'text-primary-700', 'border-primary-100');
-                progressText.classList.remove('bg-teal-100', 'text-teal-800', 'border-teal-200');
             }
         }
 
-        /**
-         * 체크리스트 초기화 함수
-         */
         function resetChecklist() {
-            const checkboxes = document.querySelectorAll('.visit-checkbox');
-            checkboxes.forEach((cb) => {
+            document.querySelectorAll('.visit-checkbox').forEach((cb) => {
                 cb.checked = false;
             });
             updateChecklist();
         }
 
         /**
-         * FAQ 아코디언 토글 함수
+         * 5. FAQ 아코디언 토글
          */
         function toggleFaq(button) {
             const answer = button.nextElementSibling;
             const icon = button.querySelector('.faq-icon');
             const isExpanded = button.getAttribute('aria-expanded') === 'true';
 
-            // 현재 항목 열기/닫기
             button.setAttribute('aria-expanded', !isExpanded);
             answer.classList.toggle('hidden');
             icon.classList.toggle('rotate-180');
         }
+
+        // ESC 키로 바텀 시트 닫기 지원
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('checklist-modal');
+                if (!modal.classList.contains('hidden')) {
+                    closeChecklistModal();
+                }
+            }
+        });
+
+        // 초기 실행 및 1분마다 실시간 상태 갱신
+        document.addEventListener('DOMContentLoaded', () => {
+            updateLiveAccessStatus();
+            setInterval(updateLiveAccessStatus, 60000);
+        });
     </script>
 </body>
 </html>
